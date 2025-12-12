@@ -1,0 +1,34 @@
+[tool.poetry]
+name = "cqrs-es-demo"
+version = "0.1.0"
+description = "CQRS/ES demo with FastAPI, KurrentDB, and Postgres"
+authors = ["aies"]
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+eventsourcing-kurrentdb = "^1.2.2"
+fastapi = "^0.124.2"
+uvicorn = {extras = ["standard"], version = "^0.38.0"}
+psycopg = {extras = ["binary"], version = "^3.3.2"}
+pydantic = "^2.12.5"
+psycopg-pool = "^3.3.0"
+sqlalchemy = "^2.0.45"
+alembic = "^1.17.2"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^9.0.2"
+httpx = "^0.28.1"
+pytest-asyncio = "^1.3.0"
+
+[tool.poetry.scripts]
+devserver = "app.main:run"
+migrate = "alembic:main"
+upgrade = "alembic upgrade head"
+downgrade = "alembic downgrade -1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
