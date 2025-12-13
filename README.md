@@ -43,7 +43,7 @@
 ## CQRS/ES поток
 ```mermaid
 flowchart TD
-  api[FastAPI /orders] --> appSvc[OrdersApplication (ES)]
+  api[FastAPI /orders] --> appSvc[OrdersApplication ES]
   appSvc -->|events| kdb[KurrentDB]
   kdb --> notif[Notification log]
   notif --> projector[OrderProjector]
